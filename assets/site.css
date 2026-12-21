@@ -94,3 +94,9 @@ figure,.bottle{overflow:hidden;border-radius:4px}
 figure img,.bottle img{transform:scale(1.21);transform-origin:center 90%}
 .cta::after,#water .line::after{content:'';width:13px;height:13px;margin-left:9px;background:currentColor;clip-path:polygon(0 90%,75% 14%,15% 14%,15% 0,100% 0,100% 85%,86% 85%,86% 25%,10% 100%)}
 @media(max-width:760px){.paper .bottle{order:2}}
+.founder,.direct{margin-top:30px;border-top:1px solid var(--rule);padding-top:22px}
+.founder p{margin-top:5px;font-size:16px;color:var(--gold)}
+.direct{display:grid;gap:18px;font-style:normal}
+.direct a{width:fit-content;max-width:100%;overflow-wrap:anywhere;font-size:clamp(16px,1.55vw,23px);letter-spacing:-.02em}
+.direct span{display:block;color:var(--gold);font-size:14px;letter-spacing:normal}
+#privacy a{overflow-wrap:anywhere;text-decoration:underline}
