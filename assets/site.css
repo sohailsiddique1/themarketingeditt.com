@@ -30,8 +30,8 @@ p{max-width:55ch;margin-top:18px;font-size:clamp(16px,1.25vw,20px)}
 .actions{justify-content:flex-start;gap:clamp(15px,2.3vw,40px)}
 img{display:block;width:100%;object-fit:cover;border-radius:4px}
 figure{position:relative}
-figure img{height:clamp(480px,43vw,695px);object-position:50% 50%}
-figcaption{position:absolute;bottom:14px;left:18px;font-size:13px;color:white;text-shadow:0 1px 5px black}
+figure img{height:auto;aspect-ratio:1}
+figcaption{position:absolute;bottom:0;left:0;padding:12px 16px;background:#101010dc;font-size:13px;color:white;text-shadow:0 1px 5px black}
 h2{font-size:clamp(42px,5vw,80px)}
 h3{font-size:clamp(23px,2vw,33px);letter-spacing:-.035em}
 .grid,ol{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin-top:42px}
@@ -81,7 +81,6 @@ h1{font-size:min(15.1vw,92px)}
 .hero p{margin:20px 0 24px}
 .actions a{font-size:14px}
 .actions .cta{padding-inline:14px}
-figure img{height:auto;aspect-ratio:1.34}
 .services{gap:0}
 .grid img{margin-bottom:18px}
 .paper img{order:2}
@@ -91,7 +90,7 @@ footer .row{font-size:13px}
 @media(max-width:359px){.actions{gap:10px}.actions a{font-size:13px}.brand{width:40vw}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:background .2s,color .2s}}
 figure,.bottle{overflow:hidden;border-radius:4px}
-figure img,.bottle img{transform:scale(1.21);transform-origin:center 90%}
+.bottle img{transform:scale(1.21);transform-origin:center 90%}
 .cta::after,#water .line::after{content:'';width:13px;height:13px;margin-left:9px;background:currentColor;clip-path:polygon(0 90%,75% 14%,15% 14%,15% 0,100% 0,100% 85%,86% 85%,86% 25%,10% 100%)}
 @media(max-width:760px){.paper .bottle{order:2}}
 .founder,.direct{margin-top:30px;border-top:1px solid var(--rule);padding-top:22px}
