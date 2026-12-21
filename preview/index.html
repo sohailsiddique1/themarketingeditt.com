@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Marketing Edit · Preview</title>
+<style>body{margin:0;background:#f6f4ed;color:#173d34;display:grid;place-items:center;min-height:100vh;font:16px system-ui}main{text-align:center;padding:24px}h1{font:normal clamp(38px,7vw,76px) Georgia;margin:20px 0}small{letter-spacing:.18em}button{font:inherit;background:#173d34;color:white;padding:15px 28px;border:none;border-radius:30px;cursor:pointer;margin:16px}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}</style>
+<main><small>STITCH PREVIEW</small><h1>The Marketing Edit</h1><p>Choose your HTML once. This browser will remember it.</p><input type=file hidden accept=".html,.htm"><button>Choose code.html</button><div>Your file stays in your browser.</div></main>
+<script>
+const input=document.querySelector('input')
+document.querySelector('button').onclick=()=>input.click()
+function show(html){
+const page=document.createElement('iframe')
+page.setAttribute('sandbox','allow-scripts')
+page.srcdoc=html
+document.body.replaceChildren(page)
+}
+input.onchange=async()=>{
+if(!input.files.length)return
+const html=await input.files[0].text()
+try{localStorage.setItem('site',html)}catch{alert('Browser storage unavailable. This preview will last only for this visit.')}
+show(html)
+}
+try{const saved=localStorage.getItem('site');if(saved && location.hash!=='#replace')show(saved)}catch{}
+</script>
