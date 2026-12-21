@@ -50,7 +50,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let requested=!motion.matches
 function syncClip(){
   if(requested && visible && !document.hidden){
-    if(!clip.src) clip.src='/assets/form.mp4'
+    if(!clip.src) clip.src='/assets/pace.mp4'
     clip.play().catch(()=>{})
   }else clip.pause()
 }
