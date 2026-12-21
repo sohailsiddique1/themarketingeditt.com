@@ -43,3 +43,27 @@ if(location.hostname==='themarketingedittcom.vercel.app'){
   analytics.src='/_vercel/insights/script.js'
   document.head.append(analytics)
 }
+
+const clip=document.querySelector('.campaign video')
+const control=document.querySelector('.playback')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let requested=!motion.matches
+function syncClip(){
+  if(requested && visible && !document.hidden){
+    if(!clip.src) clip.src='/assets/form.mp4'
+    clip.play().catch(()=>{})
+  }else clip.pause()
+}
+let visible=false
+function labelClip(){
+  control.textContent=clip.paused?'Play':'Pause'
+  control.setAttribute('aria-label',control.textContent+' campaign animation')
+}
+control.hidden=false
+labelClip()
+clip.onplay=clip.onpause=labelClip
+clip.onerror=()=>{control.hidden=true}
+control.onclick=()=>{requested=clip.paused;syncClip()}
+motion.onchange=()=>{requested=!motion.matches;syncClip()}
+document.addEventListener('visibilitychange',syncClip)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncClip()}).observe(clip)
