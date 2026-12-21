@@ -1,7 +1,10 @@
 # The Marketing Edit
 
-Place the Stitch export code.html alongside localhost.py and run `python3 localhost.py` to open http://localhost:3000. Keep the terminal open while browsing. This launcher serves a single HTML page with embedded or remote assets.
+Edit code.html, assets/site.css and assets/site.js. Run `python3 localhost.py` with Python 3.9+ to preview the layout. The static preview does not accept messages. Run Vercel locally with a separate development store to test the API.
 
-For a ZIP export with local assets, run `python3 start_site.py "path/to/export.zip"` instead. Use only trusted exports.
+The Vercel build copies the page to dist/index.html. Push to main for production.
 
-preview/index.html is a separate browser preview that remembers a selected HTML file in local storage.
+## Enquiries
+In Vercel, open Storage → themarketingeditt-enquiries → Browser → enquiries. Each accepted message is a private JSON file. Check regularly and remove records when no longer needed. No email alerts are configured. Never publish the storage token or commit enquiries. The API uses the Vercel-provided BLOB_READ_WRITE_TOKEN and a best-effort per-instance request limit.
+
+Update canonical, analytics hostname, robots and sitemap when changing the production domain.
